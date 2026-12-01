@@ -553,6 +553,18 @@
       color: var(--mint);
     }
 
+    .itch-section {
+      max-width: 760px;
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    .itch-section h2 { margin-bottom: 1rem; font: 400 1.75rem/1.2 var(--font-pixel); }
+    .itch-section a { color: var(--gold-light); text-underline-offset: 0.22em; }
+    .itch-section a:hover { color: var(--mint); }
+    .itch-widget { display: block; width: 100%; max-width: 552px; height: 167px; margin: auto; border: 0; }
+
     /* Footer */
     footer.site-footer {
       background-color: var(--bg-deep);
@@ -883,6 +895,10 @@
         </section>
       </section>
     </div>
+    <section class="itch-section" id="itch-io" aria-labelledby="itch-title">
+      <h2 id="itch-title"><a href="https://absolent.itch.io/star-rock-puzzle" target="_blank" rel="noopener" data-i18n="itch_title">Find us on itch.io</a></h2>
+      <iframe class="itch-widget" title="Star Rock Puzzle by Absolent on itch.io" loading="lazy" src="https://itch.io/embed/5451211?bg_color=28242e&amp;fg_color=fffbde&amp;link_color=bd516d&amp;border_color=28242e" width="552" height="167"><a href="https://absolent.itch.io/star-rock-puzzle">Star Rock Puzzle by Absolent</a></iframe>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -924,6 +940,7 @@
       var T = {
         en: {
           page_title: "Star Rock Puzzle — Ancient Temple Sliding Puzzle Game",
+          itch_title: "Find us on itch.io",
           nav_home: "Home",
           nav_beta: "Beta",
           nav_privacy: "Privacy",
@@ -952,6 +969,7 @@
         },
         es: {
           page_title: "Star Rock Puzzle — Juego de Puzles y Templos Antiguos",
+          itch_title: "Encuéntranos en itch.io",
           nav_home: "Inicio",
           nav_beta: "Beta",
           nav_privacy: "Privacidad",
@@ -980,6 +998,7 @@
         },
         it: {
           page_title: "Star Rock Puzzle — Rompicapo a Scorrimento nei Templi Antichi",
+          itch_title: "Ci trovi su itch.io",
           nav_home: "Home",
           nav_beta: "Beta",
           nav_privacy: "Privacy",
