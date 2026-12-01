@@ -156,7 +156,7 @@
       gap: 2px;
     }
 
-    nav.site-nav a {
+    nav.site-nav :is(a, button) {
       text-decoration: none;
       color: var(--stone);
       font-family: var(--font-pixel);
@@ -168,24 +168,24 @@
       transition: color 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    nav.site-nav a:hover {
+    nav.site-nav :is(a, button):hover {
       color: var(--cream);
       background-color: var(--bg-elevated);
     }
 
-    nav.site-nav a.active {
+    nav.site-nav :is(a, button).active {
       color: var(--gold-bright);
       background-color: var(--bg-elevated);
       box-shadow: inset 0 -2px 0 var(--gold-light);
     }
 
-    nav.site-nav a.nav-cta {
+    nav.site-nav :is(a, button).nav-cta {
       background-color: var(--gold-light);
       color: var(--bg-deep);
       margin-left: 2px;
     }
 
-    nav.site-nav a.nav-cta:hover {
+    nav.site-nav :is(a, button).nav-cta:hover {
       background-color: var(--gold-bright);
       color: var(--bg-deep);
     }
@@ -615,7 +615,7 @@
         width: 100%;
         justify-content: space-between;
       }
-      nav.site-nav a {
+      nav.site-nav :is(a, button) {
         flex: 1;
         padding: 0.28rem 0.35rem;
         font-size: 1.08rem;
@@ -636,25 +636,46 @@
       }
     }
 
-    .web-play, .fire-feature {
-      max-width: 760px;
-      margin: 1.5rem auto 2rem;
-      padding: 0 1.5rem;
-      text-align: center;
-      scroll-margin-top: 7rem;
-    }
-    .web-play h2, .fire-feature h2 {
+    .fire-feature { max-width: 760px; margin: 1.5rem auto 2rem; padding: 0 1.5rem; text-align: center; }
+    .fire-feature h2, .game-dialog h2 {
       font: 400 clamp(1.75rem, 3.6vw, 2.25rem)/1.12 var(--font-pixel);
       color: var(--gold-light);
       margin-bottom: 0.75rem;
     }
-    .web-play p, .fire-feature p { color: var(--stone); margin-bottom: 1rem; }
+    .fire-feature p { color: var(--stone); margin-bottom: 1rem; }
     .fire-feature img { display: block; width: 100%; max-width: 630px; height: auto; margin: auto; }
-    .game-launch { padding: 1.5rem; border: 2px solid var(--border-subtle); background: var(--bg-deep); }
-    .game-launch .btn { cursor: pointer; }
-    .game-frame { display: block; width: min(100%, 420px); aspect-ratio: 9 / 16; border: 2px solid var(--border-subtle); margin: 1rem auto; background: var(--bg-deep); }
-    [hidden] { display: none !important; }
+    nav.site-nav button { border: 0; cursor: pointer; }
+    body:has(.game-dialog[open]) { overflow: hidden; }
+    .game-dialog {
+      margin: auto;
+      width: min(940px, calc(100% - 2rem));
+      max-height: calc(100dvh - 2rem);
+      padding: 1rem;
+      overflow: auto;
+      border: 2px solid var(--gold);
+      background: var(--bg-deep);
+      color: var(--cream);
+      font: 1rem/1.5 var(--font-body);
+    }
+    .game-dialog::backdrop { background: #28242E; opacity: 0.95; }
+    .game-dialog-header { position: sticky; top: -1px; z-index: 1; background: var(--bg-deep); padding-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .game-dialog h2 { margin: 0; }
+    .game-close { font: 400 1.25rem var(--font-pixel); padding: 0.5rem 0.75rem; border: 1px solid var(--gold); background: var(--bg-surface); color: var(--cream); cursor: pointer; }
+    .game-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px); align-items: start; gap: 1.5rem; }
+    .game-frame { display: block; width: 100%; height: min(74dvh, 760px); border: 0; background: var(--bg-deep); }
+    .game-guide summary { cursor: pointer; color: var(--gold-light); font: 400 1.65rem var(--font-pixel); margin-bottom: 0.75rem; }
+    .game-guide dl { display: grid; gap: 0.75rem; }
+    .game-guide dt { color: var(--mint); font-weight: 600; }
+    .game-guide dd { margin: 0.25rem 0 0; color: var(--stone); }
+    .game-guide kbd { display: inline-block; font: inherit; padding: 0 0.3rem; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--cream); }
+    .game-guide p { color: var(--stone); margin-top: 1rem; }
     .game-open { color: var(--gold-light); text-underline-offset: 0.22em; }
+    @media (max-width: 650px) {
+      .game-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); padding: 0.75rem; }
+      .game-dialog-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .game-frame { height: 62dvh; }
+      .game-dialog-body aside { grid-row: 1; }
+    }
   </style>
 </head>
 <body>
@@ -677,7 +698,7 @@
           <a class="active" href="index.html" data-i18n="nav_home">Home</a>
           <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
           <a href="terms.html" data-i18n="nav_terms">Terms</a>
-          <a class="nav-cta" href="#play" data-i18n="nav_play">Play</a>
+          <button class="nav-cta" type="button" id="open-game" aria-haspopup="dialog" aria-controls="game-dialog" data-i18n="nav_play">Play</button>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language selector">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
@@ -699,34 +720,15 @@
           Slide the Star Rock into its sacred socket by solving clever boards in as few moves as possible.
         </p>
         <div class="cta-group">
-          <a class="btn btn-mint" href="#play" data-i18n="cta_play">Play in your browser</a>
           <a class="btn btn-gold" href="#beta" data-i18n="cta_beta">Join the Android beta</a>
         </div>
       </div>
     </section>
 
 
-    <section class="web-play" id="play" aria-labelledby="play-title">
-      <h2 id="play-title" data-i18n="play_title">Play Star Rock Puzzle</h2>
-      <p data-i18n="play_intro">Start playing right here. No installation needed.</p>
-      <div class="game-launch" id="game-launch">
-        <p data-i18n="play_size">The game downloads about 31 MB when you press Play.</p>
-        <button class="btn btn-mint" type="button" id="launch-game" data-i18n="play_launch">Play now</button>
-      </div>
-      <iframe class="game-frame" id="game-frame" title="Star Rock Puzzle WebGL" data-src="play/index.html" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
-      <p><a class="game-open" href="play/index.html" target="_blank" rel="noopener" data-i18n="play_open">Open the game in a full window</a></p>
-      <p data-i18n="play_controls">Swipe a rock, or select it and use the arrow keys. Progress is saved in this browser; Google Play Games is available on Android.</p>
-      <noscript><p><a class="game-open" href="play/index.html">Open Star Rock Puzzle (JavaScript required to play)</a></p></noscript>
-    </section>
 
-    <section class="fire-feature" aria-labelledby="fire-title">
-      <h2 id="fire-title" data-i18n="fire_title">Enter the Secret World of Fire</h2>
-      <p data-i18n="fire_intro">Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign.</p>
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="itch-media/secret-world-fire-social.png" />
-        <img class="pixel" src="itch-media/secret-world-fire-630x500.gif" alt="Animated flames surround a puzzle board in the Secret World of Fire" width="630" height="500" loading="lazy" />
-      </picture>
-    </section>
+
+
 
     <section class="screenshots-section" aria-label="Gameplay screenshots">
       <h2 class="section-kicker">
@@ -750,6 +752,15 @@
           <img class="pixel" loading="lazy" src="itch-media/screenshots/victory.png" alt="Gold-star victory screen after the tutorial puzzle" width="720" height="1507" />
         </a>
       </div>
+    </section>
+
+    <section class="fire-feature" aria-labelledby="fire-title">
+      <h2 id="fire-title" data-i18n="fire_title">Enter the Secret World of Fire</h2>
+      <p data-i18n="fire_intro">Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign.</p>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="itch-media/secret-world-fire-social.png" />
+        <img class="pixel" src="itch-media/secret-world-fire-630x500.gif" alt="Animated flames surround a puzzle board in the Secret World of Fire" width="630" height="500" loading="lazy" />
+      </picture>
     </section>
 
     <div class="content-shell">
@@ -883,6 +894,30 @@
     </div>
     <p data-i18n="copyright">&copy; 2026 Star Rock Puzzle. All rights reserved.</p>
   </footer>
+
+
+  <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
+    <div class="game-dialog-header">
+      <h2 id="game-title">Star Rock Puzzle</h2>
+      <form method="dialog"><button class="game-close" autofocus data-i18n="play_close">Close game</button></form>
+    </div>
+    <div class="game-dialog-body">
+      <iframe class="game-frame" id="game-frame" title="Star Rock Puzzle WebGL" data-src="play/index.html" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+      <aside>
+        <details class="game-guide" open>
+          <summary data-i18n="guide_title">How to play</summary>
+          <dl>
+            <div><dt data-i18n="guide_mouse_title">Mouse or touch</dt><dd data-i18n="guide_mouse">Drag a rock in the direction you want it to slide. You can also click a rock, then a floor tile in the same row or column.</dd></div>
+            <div><dt data-i18n="guide_keys_title">Keyboard</dt><dd data-i18n-html="guide_keys">Click a rock to select it. Move with <kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd>.</dd></div>
+            <div><dt data-i18n="guide_shortcuts_title">Shortcuts</dt><dd data-i18n-html="guide_shortcuts"><kbd>Tab</kbd> / <kbd>E</kbd>: next rock. <kbd>Q</kbd>: previous rock. <kbd>R</kbd>: restart. <kbd>Esc</kbd>: game menu.</dd></div>
+            <div><dt data-i18n="guide_goal_title">Your goal</dt><dd data-i18n="guide_goal">Place every Star Rock on a star tile. Keep one free tile behind a rock to push it forward.</dd></div>
+          </dl>
+          <p data-i18n="guide_focus">Click inside the game to use the keyboard. On mobile, swipe with your finger.</p>
+        </details>
+        <p><a class="game-open" id="game-open-window" href="play/index.html" target="_blank" rel="noopener" data-i18n="play_open">Open in a full window</a></p>
+      </aside>
+    </div>
+  </dialog>
 
   <script>
     (function () {
@@ -1045,7 +1080,7 @@
         }
       };
 
-      var webTranslations = {"en": {"nav_play": "Play", "cta_play": "Play in your browser", "play_title": "Play Star Rock Puzzle", "play_intro": "Start playing right here. No installation needed.", "play_size": "The game downloads about 31 MB when you press Play.", "play_launch": "Play now", "play_open": "Open the game in a full window", "play_controls": "Swipe a rock, or select it and use the arrow keys. Progress is saved in this browser; Google Play Games is available on Android.", "fire_title": "Enter the Secret World of Fire", "fire_intro": "Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign."}, "es": {"nav_play": "Jugar", "cta_play": "Jugar en el navegador", "play_title": "Juega a Star Rock Puzzle", "play_intro": "Empieza a jugar aquí mismo. Sin instalar nada.", "play_size": "El juego descarga unos 31 MB al pulsar Jugar.", "play_launch": "Jugar ahora", "play_open": "Abrir el juego en una ventana completa", "play_controls": "Desliza una roca, o selecciónala y usa las flechas del teclado. El progreso se guarda en este navegador; Google Play Games está disponible en Android.", "fire_title": "Entra en el Mundo Secreto de Fuego", "fire_intro": "Las llamas trepan por los muros del templo mientras planeas tu próximo movimiento. Uno de los cuatro Mundos Secretos que te esperan después de la campaña."}, "it": {"nav_play": "Gioca", "cta_play": "Gioca nel browser", "play_title": "Gioca a Star Rock Puzzle", "play_intro": "Inizia a giocare qui. Nessuna installazione necessaria.", "play_size": "Il gioco scarica circa 31 MB quando premi Gioca.", "play_launch": "Gioca ora", "play_open": "Apri il gioco in una finestra intera", "play_controls": "Scorri una roccia, oppure selezionala e usa i tasti freccia. I progressi vengono salvati in questo browser; Google Play Games è disponibile su Android.", "fire_title": "Entra nel Mondo Segreto del Fuoco", "fire_intro": "Le fiamme risalgono i muri del tempio mentre pianifichi la prossima mossa. Uno dei quattro Mondi Segreti che ti aspettano dopo la campagna."}};
+      var webTranslations = {"en": {"nav_play": "Play now", "play_close": "Close game", "play_open": "Open in a full window", "guide_title": "How to play", "guide_mouse_title": "Mouse or touch", "guide_mouse": "Drag a rock in the direction you want it to slide. You can also click a rock, then a floor tile in the same row or column.", "guide_keys_title": "Keyboard", "guide_keys": "Click a rock to select it. Move with <kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd>.", "guide_shortcuts_title": "Shortcuts", "guide_shortcuts": "<kbd>Tab</kbd> / <kbd>E</kbd>: next rock. <kbd>Q</kbd>: previous rock. <kbd>R</kbd>: restart. <kbd>Esc</kbd>: game menu.", "guide_goal_title": "Your goal", "guide_goal": "Place every Star Rock on a star tile. Keep one free tile behind a rock to push it forward.", "guide_focus": "Click inside the game to use the keyboard. On mobile, swipe with your finger.", "fire_title": "Enter the Secret World of Fire", "fire_intro": "Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign."}, "es": {"nav_play": "Jugar ahora", "play_close": "Cerrar juego", "play_open": "Abrir en una ventana completa", "guide_title": "Cómo jugar", "guide_mouse_title": "Ratón o pantalla táctil", "guide_mouse": "Arrastra una roca en la dirección en la que quieras deslizarla. También puedes pulsar una roca y después una casilla de suelo de su misma fila o columna.", "guide_keys_title": "Teclado", "guide_keys": "Pulsa una roca para seleccionarla. Muévela con <kbd>↑ ↓ ← →</kbd> o <kbd>W A S D</kbd>.", "guide_shortcuts_title": "Atajos", "guide_shortcuts": "<kbd>Tab</kbd> / <kbd>E</kbd>: siguiente roca. <kbd>Q</kbd>: roca anterior. <kbd>R</kbd>: reiniciar. <kbd>Esc</kbd>: menú del juego.", "guide_goal_title": "Tu objetivo", "guide_goal": "Coloca cada Roca Estrella en una casilla estrella. Deja una casilla libre detrás de una roca para poder empujarla.", "guide_focus": "Pulsa dentro del juego para usar el teclado. En móvil, desliza con el dedo.", "fire_title": "Entra en el Mundo Secreto de Fuego", "fire_intro": "Las llamas trepan por los muros del templo mientras planeas tu próximo movimiento. Uno de los cuatro Mundos Secretos que te esperan después de la campaña."}, "it": {"nav_play": "Gioca ora", "play_close": "Chiudi gioco", "play_open": "Apri in una finestra intera", "guide_title": "Come giocare", "guide_mouse_title": "Mouse o touch", "guide_mouse": "Trascina una roccia nella direzione in cui vuoi farla scivolare. Puoi anche fare clic su una roccia e poi su una casella libera della stessa riga o colonna.", "guide_keys_title": "Tastiera", "guide_keys": "Fai clic su una roccia per selezionarla. Muovila con <kbd>↑ ↓ ← →</kbd> o <kbd>W A S D</kbd>.", "guide_shortcuts_title": "Scorciatoie", "guide_shortcuts": "<kbd>Tab</kbd> / <kbd>E</kbd>: roccia successiva. <kbd>Q</kbd>: roccia precedente. <kbd>R</kbd>: ricomincia. <kbd>Esc</kbd>: menu del gioco.", "guide_goal_title": "Il tuo obiettivo", "guide_goal": "Posiziona ogni Roccia Stella su una casella stella. Lascia una casella libera dietro una roccia per poterla spingere.", "guide_focus": "Fai clic nel gioco per usare la tastiera. Su mobile, scorri con il dito.", "fire_title": "Entra nel Mondo Segreto del Fuoco", "fire_intro": "Le fiamme risalgono i muri del tempio mentre pianifichi la prossima mossa. Uno dei quattro Mondi Segreti che ti aspettano dopo la campagna."}};
       Object.keys(webTranslations).forEach(function (lang) { Object.assign(T[lang], webTranslations[lang]); });
 
       Object.keys(showcaseTranslations).forEach(function (lang) {
@@ -1085,19 +1120,22 @@
         });
       });
 
-      document.getElementById("launch-game").addEventListener("click", function () {
-        var frame = document.getElementById("game-frame");
-        frame.src = frame.dataset.src;
-        frame.hidden = false;
-        document.getElementById("game-launch").hidden = true;
-        frame.focus();
+      var gameDialog = document.getElementById("game-dialog");
+      var gameFrame = document.getElementById("game-frame");
+      document.getElementById("open-game").addEventListener("click", function () {
+        document.querySelector(".game-guide").open = window.matchMedia("(min-width: 651px)").matches;
+        gameDialog.showModal();
+        gameFrame.src = gameFrame.dataset.src;
+      });
+      gameDialog.addEventListener("close", function () {
+        gameFrame.removeAttribute("src");
       });
 
       var saved = "en";
       try { saved = localStorage.getItem("srp_lang") || "en"; } catch (e) {}
       var param = new URLSearchParams(window.location.search).get("lang");
       if (param && T[param]) saved = param;
-      if (saved !== "en") applyLang(saved);
+      applyLang(saved);
     })();
   </script>
 </body>
