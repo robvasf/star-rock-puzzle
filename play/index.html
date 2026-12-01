@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>Star Rock Puzzle</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #28242E;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: monospace;
+      }
+      #starfield {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+        pointer-events: none;
+        z-index: 0;
+      }
+      #game-stage {
+        position: relative;
+        z-index: 1;
+        width: min(100vw, 56.25vh);
+        height: min(100vh, 177.7778vh);
+        max-height: 100vh;
+        aspect-ratio: 9 / 16;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #28242E;
+      }
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #28242E;
+        outline: none;
+      }
+      #loading-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #28242E;
+        color: #FFFBDE;
+        gap: 14px;
+        z-index: 2;
+        transition: opacity 0.25s ease;
+      }
+      #loading-title {
+        font-size: 18px;
+        letter-spacing: 2px;
+        color: #EDE295;
+        text-shadow: 0 2px 0 #383552;
+      }
+      #loading-track {
+        width: 62%;
+        height: 14px;
+        background: #383552;
+        border: 2px solid #58485E;
+        padding: 2px;
+        box-sizing: border-box;
+      }
+      #loading-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #DEB272, #EDE295);
+        transition: width 0.08s linear;
+      }
+      @media (max-aspect-ratio: 9/16) {
+        #game-stage {
+          width: 100vw;
+          height: 100vh;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="starfield"></canvas>
+    <div id="game-stage">
+      <canvas id="unity-canvas" width="540" height="960" tabindex="-1"></canvas>
+      <div id="loading-overlay">
+        <div id="loading-title">STAR ROCK PUZZLE</div>
+        <div id="loading-track"><div id="loading-fill"></div></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var sf = document.getElementById("starfield");
+        var ctx = sf.getContext("2d");
+        var colors = ["#FFFBDE", "#EDE295", "#F0DBB8", "#81C0C6", "#B9EADA", "#E5858C", "#58485E"];
+        var stars = [];
+        var px = 3;
+
+        function resizeStars() {
+          sf.width = Math.max(1, Math.floor(window.innerWidth / px));
+          sf.height = Math.max(1, Math.floor(window.innerHeight / px));
+          var count = Math.max(70, Math.floor((sf.width * sf.height) / 520));
+          stars = [];
+          for (var i = 0; i < count; i++) {
+            stars.push({
+              x: Math.floor(Math.random() * sf.width),
+              y: Math.floor(Math.random() * sf.height),
+              c: colors[Math.floor(Math.random() * colors.length)],
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.7 + Math.random() * 1.8,
+              sparkle: Math.random() < 0.14
+            });
+          }
+        }
+
+        function drawStars(t) {
+          ctx.fillStyle = "#28242E";
+          ctx.fillRect(0, 0, sf.width, sf.height);
+          var sec = t * 0.001;
+          for (var i = 0; i < stars.length; i++) {
+            var s = stars[i];
+            var alpha = 0.30 + 0.70 * (0.5 + 0.5 * Math.sin(sec * s.speed + s.phase));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = s.c;
+            ctx.fillRect(s.x, s.y, 1, 1);
+            if (s.sparkle && alpha > 0.78) {
+              ctx.globalAlpha = alpha * 0.55;
+              ctx.fillRect(s.x - 1, s.y, 1, 1);
+              ctx.fillRect(s.x + 1, s.y, 1, 1);
+              ctx.fillRect(s.x, s.y - 1, 1, 1);
+              ctx.fillRect(s.x, s.y + 1, 1, 1);
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener("resize", resizeStars);
+        resizeStars();
+        requestAnimationFrame(drawStars);
+
+        window.addEventListener("keydown", function (e) {
+          if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].indexOf(e.key) !== -1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      })();
+    </script>
+
+    <script src="Build/WebGL.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var overlay = document.querySelector("#loading-overlay");
+      var fill = document.querySelector("#loading-fill");
+
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "StarRockStudio",
+        productName: "Star Rock Puzzle",
+        productVersion: "1.0.11",
+      }, function (progress) {
+        if (fill) fill.style.width = Math.round(progress * 100) + "%";
+      }).then(function (unityInstance) {
+        if (overlay) {
+          overlay.style.opacity = "0";
+          setTimeout(function () { overlay.style.display = "none"; }, 260);
+        }
+        canvas.focus();
+      }).catch(function (message) {
+        var title = document.querySelector("#loading-title");
+        if (title) title.textContent = "LOAD ERROR: " + message;
+        console.error(message);
+      });
+    </script>
+  </body>
+</html>

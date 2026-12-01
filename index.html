@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star Rock Puzzle — Sliding Puzzle Game</title>
   <meta name="description" content="Star Rock Puzzle is a sliding logic puzzle game set in ancient temples. Connect your Google Play Games account for cloud saves, achievements, and leaderboards." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Star Rock Puzzle" />
+  <meta property="og:title" content="Star Rock Puzzle — Play in your browser" />
+  <meta property="og:description" content="Explore ancient pixel-art temples and Secret Worlds with living walls. Play Star Rock Puzzle in your browser." />
+  <meta property="og:url" content="https://starrockpuzzle.com/" />
+  <meta property="og:image" content="https://starrockpuzzle.com/itch-media/secret-world-fire-social.png" />
+  <meta property="og:image:width" content="630" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="The Secret World of Fire in Star Rock Puzzle" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Star Rock Puzzle — Play in your browser" />
+  <meta name="twitter:description" content="Ancient temples, living walls, and a perfect solve. Play in your browser." />
+  <meta name="twitter:image" content="https://starrockpuzzle.com/itch-media/secret-world-fire-social.png" />
+  <meta name="twitter:image:alt" content="The Secret World of Fire in Star Rock Puzzle" />
   <link rel="canonical" href="https://starrockpuzzle.com/" />
   <link rel="icon" type="image/png" href="Assets/StarRockPuzzle/Sprites/Android/star_rock_round_36.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,9 +27,9 @@
   <style>
     :root {
       --bg-deep: #28242E;
-      --bg-surface: #322D3A;
-      --bg-elevated: #3D3746;
-      --border-subtle: #4D4756;
+      --bg-surface: #383552;
+      --bg-elevated: #58485E;
+      --border-subtle: #58485E;
       --parchment: #F0DBB8;
       --cream: #FFFBDE;
       --stone: #DBD6CA;
@@ -240,8 +254,9 @@
 
     .hero-logo {
       display: block;
-      width: 100%;
+      width: min(100%, 530px);
       height: auto;
+      margin: 1.5rem auto 0;
     }
 
     .hero-intro {
@@ -620,6 +635,26 @@
         margin: 1.5rem auto;
       }
     }
+
+    .web-play, .fire-feature {
+      max-width: 760px;
+      margin: 1.5rem auto 2rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      scroll-margin-top: 7rem;
+    }
+    .web-play h2, .fire-feature h2 {
+      font: 400 clamp(1.75rem, 3.6vw, 2.25rem)/1.12 var(--font-pixel);
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+    .web-play p, .fire-feature p { color: var(--stone); margin-bottom: 1rem; }
+    .fire-feature img { display: block; width: 100%; max-width: 630px; height: auto; margin: auto; }
+    .game-launch { padding: 1.5rem; border: 2px solid var(--border-subtle); background: var(--bg-deep); }
+    .game-launch .btn { cursor: pointer; }
+    .game-frame { display: block; width: min(100%, 420px); aspect-ratio: 9 / 16; border: 2px solid var(--border-subtle); margin: 1rem auto; background: var(--bg-deep); }
+    [hidden] { display: none !important; }
+    .game-open { color: var(--gold-light); text-underline-offset: 0.22em; }
   </style>
 </head>
 <body>
@@ -642,7 +677,7 @@
           <a class="active" href="index.html" data-i18n="nav_home">Home</a>
           <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
           <a href="terms.html" data-i18n="nav_terms">Terms</a>
-          <a class="nav-cta" href="#beta" data-i18n="nav_beta">Beta</a>
+          <a class="nav-cta" href="#play" data-i18n="nav_play">Play</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language selector">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
@@ -655,23 +690,44 @@
 
   <main class="page-column">
     <section class="hero-banner">
-      <img
-        class="hero-logo pixel"
-        src="itch-media/banner-logo.png"
-        width="960"
-        height="320"
-        alt="Star Rock Puzzle"
-      />
+      <h1><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="itch-media/logo-transparente.png" />
+        <img class="hero-logo pixel" src="itch-media/logo-animado-transparente.gif" width="530" height="211" alt="Star Rock Puzzle" fetchpriority="high" />
+      </picture></h1>
       <div class="hero-intro">
         <p class="hero-subtitle" data-i18n="hero_subtitle">
           Slide the Star Rock into its sacred socket by solving clever boards in as few moves as possible.
         </p>
         <div class="cta-group">
+          <a class="btn btn-mint" href="#play" data-i18n="cta_play">Play in your browser</a>
           <a class="btn btn-gold" href="#beta" data-i18n="cta_beta">Join the Android beta</a>
           <a class="btn btn-gold" href="privacy.html" data-i18n="cta_privacy">Privacy Policy</a>
           <a class="btn btn-mint" href="terms.html" data-i18n="cta_terms">Terms of Service</a>
         </div>
       </div>
+    </section>
+
+
+    <section class="web-play" id="play" aria-labelledby="play-title">
+      <h2 id="play-title" data-i18n="play_title">Play Star Rock Puzzle</h2>
+      <p data-i18n="play_intro">Start playing right here. No installation needed.</p>
+      <div class="game-launch" id="game-launch">
+        <p data-i18n="play_size">The game downloads about 31 MB when you press Play.</p>
+        <button class="btn btn-mint" type="button" id="launch-game" data-i18n="play_launch">Play now</button>
+      </div>
+      <iframe class="game-frame" id="game-frame" title="Star Rock Puzzle WebGL" data-src="play/index.html" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+      <p><a class="game-open" href="play/index.html" target="_blank" rel="noopener" data-i18n="play_open">Open the game in a full window</a></p>
+      <p data-i18n="play_controls">Swipe a rock, or select it and use the arrow keys. Progress is saved in this browser; Google Play Games is available on Android.</p>
+      <noscript><p><a class="game-open" href="play/index.html">Open Star Rock Puzzle (JavaScript required to play)</a></p></noscript>
+    </section>
+
+    <section class="fire-feature" aria-labelledby="fire-title">
+      <h2 id="fire-title" data-i18n="fire_title">Enter the Secret World of Fire</h2>
+      <p data-i18n="fire_intro">Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign.</p>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="itch-media/secret-world-fire-social.png" />
+        <img class="pixel" src="itch-media/secret-world-fire-630x500.gif" alt="Animated flames surround a puzzle board in the Secret World of Fire" width="630" height="500" loading="lazy" />
+      </picture>
     </section>
 
     <section class="screenshots-section" aria-label="Gameplay screenshots">
@@ -991,6 +1047,9 @@
         }
       };
 
+      var webTranslations = {"en": {"nav_play": "Play", "cta_play": "Play in your browser", "play_title": "Play Star Rock Puzzle", "play_intro": "Start playing right here. No installation needed.", "play_size": "The game downloads about 31 MB when you press Play.", "play_launch": "Play now", "play_open": "Open the game in a full window", "play_controls": "Swipe a rock, or select it and use the arrow keys. Progress is saved in this browser; Google Play Games is available on Android.", "fire_title": "Enter the Secret World of Fire", "fire_intro": "Flames climb the temple walls as you plan your next move. One of four Secret Worlds waiting beyond the campaign."}, "es": {"nav_play": "Jugar", "cta_play": "Jugar en el navegador", "play_title": "Juega a Star Rock Puzzle", "play_intro": "Empieza a jugar aquí mismo. Sin instalar nada.", "play_size": "El juego descarga unos 31 MB al pulsar Jugar.", "play_launch": "Jugar ahora", "play_open": "Abrir el juego en una ventana completa", "play_controls": "Desliza una roca, o selecciónala y usa las flechas del teclado. El progreso se guarda en este navegador; Google Play Games está disponible en Android.", "fire_title": "Entra en el Mundo Secreto de Fuego", "fire_intro": "Las llamas trepan por los muros del templo mientras planeas tu próximo movimiento. Uno de los cuatro Mundos Secretos que te esperan después de la campaña."}, "it": {"nav_play": "Gioca", "cta_play": "Gioca nel browser", "play_title": "Gioca a Star Rock Puzzle", "play_intro": "Inizia a giocare qui. Nessuna installazione necessaria.", "play_size": "Il gioco scarica circa 31 MB quando premi Gioca.", "play_launch": "Gioca ora", "play_open": "Apri il gioco in una finestra intera", "play_controls": "Scorri una roccia, oppure selezionala e usa i tasti freccia. I progressi vengono salvati in questo browser; Google Play Games è disponibile su Android.", "fire_title": "Entra nel Mondo Segreto del Fuoco", "fire_intro": "Le fiamme risalgono i muri del tempio mentre pianifichi la prossima mossa. Uno dei quattro Mondi Segreti che ti aspettano dopo la campagna."}};
+      Object.keys(webTranslations).forEach(function (lang) { Object.assign(T[lang], webTranslations[lang]); });
+
       Object.keys(showcaseTranslations).forEach(function (lang) {
         Object.assign(T[lang], showcaseTranslations[lang]);
       });
@@ -1026,6 +1085,14 @@
         sel.addEventListener("change", function () {
           applyLang(sel.value);
         });
+      });
+
+      document.getElementById("launch-game").addEventListener("click", function () {
+        var frame = document.getElementById("game-frame");
+        frame.src = frame.dataset.src;
+        frame.hidden = false;
+        document.getElementById("game-launch").hidden = true;
+        frame.focus();
       });
 
       var saved = "en";
